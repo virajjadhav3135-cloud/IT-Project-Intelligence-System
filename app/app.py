@@ -10,6 +10,9 @@ from reportlab.pdfgen import canvas
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from io import BytesIO
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
 
 st.set_page_config(
     page_title="IT Project Intelligence System",
@@ -239,9 +242,10 @@ elif page == "Project Prediction":
 
         history_record = input_data.copy()
 
-        history_record["Prediction Date & Time"] = datetime.now().strftime(
-            "%d-%m-%Y %I:%M:%S %p"
-        )
+        history_record["Prediction Date & Time"] = datetime.now(
+    ZoneInfo("Asia/Kolkata")
+).strftime("%d-%m-%Y %I:%M:%S %p")
+        
 
         history_record["Estimated Project Effort"] = round(
             float(prediction), 2
@@ -392,13 +396,15 @@ elif page == "Project Prediction":
     col2.metric("🧠 Input Features", "61")
     col3.metric("🤖 ML Algorithm", "XGBoost")
 
-    # Prediction History Page
+    
+# Prediction History Page
 if page == "Prediction History":
 
     st.divider()
     st.header("🕘 Prediction History")
 
     if os.path.exists(HISTORY_PATH):
+
         history = pd.read_csv(HISTORY_PATH)
 
         display_columns = [
@@ -439,7 +445,10 @@ if page == "Prediction History":
         )
 
     else:
-        st.info("No prediction history yet. Make your first prediction to see it here.")
+        st.info(
+            "No prediction history yet. Make your first prediction to see it here."
+        )
+
 
 
 # Analytics Dashboard Page
