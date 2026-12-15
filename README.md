@@ -5,7 +5,7 @@
 
 ## 🚀 Live Demo
 
-[Click Here to View Live Project](https://dbmwmyx.streamlit.app/)
+[Click Here to View Live Project](https://it-project-intelligence-system-eseihwh4bsurkpddbmwmyx.streamlit.app/)
 
 ## About The Project
 
